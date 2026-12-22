@@ -1,0 +1,150 @@
+{
+  "site": {
+    "brandName": "AKS EMPIRE",
+    "domain": "aksempire.com",
+    "tagline": "One Empire • Infinite Solutions",
+    "announcement": "Welcome to AKS Empire — Govindgarh, Rewa's Multi-Venture Group • Mobility, Finance, Tech & Living Solutions • Direct WhatsApp Support: +91 7804872610",
+    "heroBadge": "GOVINDGARH • REWA • MADHYA PRADESH",
+    "heroTitle": "Building Trusted Ventures Across Mobility, Finance, Tech & Living",
+    "heroSubtitle": "AKS Empire brings together modern digital services, reliable transport, smart financial guidance, and lifestyle solutions under one roof—built for Vindhya and beyond.",
+    "theme": "obsidian-gold",
+    "logoDataUrl": "",
+    "logoStyle": "medallion",
+    "logoSize": 156,
+    "heroBgDataUrl": "",
+    "aboutImageDataUrl": "",
+    "aboutTitle": "One Vision. Multiple Everyday Solutions.",
+    "aboutText": "Headquartered in Govindgarh, District Rewa (Madhya Pradesh), AKS Empire is a multi-vertical enterprise focused on delivering dependable, transparent, and technology-driven services. From seamless outstation cab bookings and smart digital platforms to online financial facilitation and comfortable living solutions, every venture is designed around real local needs with modern standards.",
+    "founderName": "Atul Singh Bahroliya",
+    "founderRole": "Founder & Managing Director, AKS Empire",
+    "whatsappNumber": "917804872610",
+    "displayPhone": "+91 7804872610",
+    "secondaryPhone": "+91 9630115035",
+    "email": "contact@aksempire.com",
+    "address": "Ward No. 09, Govindgarh, District Rewa, Madhya Pradesh, India",
+    "stats": [
+      {
+        "value": "6+",
+        "label": "Active Ventures"
+      },
+      {
+        "value": "24/7",
+        "label": "WhatsApp Support"
+      },
+      {
+        "value": "100%",
+        "label": "Transparent Service"
+      },
+      {
+        "value": "Rewa MP",
+        "label": "Regional Hub"
+      }
+    ]
+  },
+  "aiConfig": {
+    "assistantName": "AKS Assistant",
+    "welcomeMessage": "Namaste! Main AKS Assistant hoon. Aap Safar, Solvia, Kreon, Artham, Roomzy ya HomeCraft ke baare mein Hindi, Hinglish ya English mein kuch bhi pooch sakte hain.",
+    "proxyUrl": "",
+    "geminiApiKey": "",
+    "geminiModel": "gemini-2.5-flash"
+  },
+  "ventures": [
+    {
+      "id": "safar",
+      "name": "Safar",
+      "tagline": "Car Rentals & Taxi Services",
+      "category": "Mobility",
+      "badge": "AKS Lifestyle & Services",
+      "description": "Reliable outstation cabs, local rides, wedding luxury cars, and regional pilgrimage tour packages across Rewa, Maihar, Chitrakoot, Prayagraj, Kashi, and Ayodhya.",
+      "highlights": [
+        "Innova Crysta, Scorpio N & Sedan Fleet",
+        "One-Way, Round-Trip & Wedding Cars",
+        "Instant WhatsApp Fare & Booking"
+      ],
+      "url": "https://aksempires.github.io/Safar/",
+      "imageUrl": "",
+      "monogram": "SF"
+    },
+    {
+      "id": "solvia",
+      "name": "Solvia",
+      "tagline": "Online • Finance • Services",
+      "category": "Finance",
+      "badge": "AKS Enterprises",
+      "description": "Your one-stop hub for online documentation, digital applications, financial utility support, and streamlined citizen & business services in Govindgarh and Rewa.",
+      "highlights": [
+        "Fast Online Form & Portal Services",
+        "Dedicated Document Checklist Support",
+        "Transparent Local Assistance"
+      ],
+      "url": "https://aksempires.github.io/Solvia/",
+      "imageUrl": "",
+      "monogram": "SL"
+    },
+    {
+      "id": "kreon",
+      "name": "Kreon",
+      "tagline": "Smart Tech Solutions",
+      "category": "Tech",
+      "badge": "AKS Technology",
+      "description": "Modern business websites, QR digital ordering menus for restaurants & dhabas, brand identity kits, and custom digital growth tools built for local enterprises.",
+      "highlights": [
+        "Dynamic Websites & Admin Panels",
+        "QR Menu & WhatsApp Ordering Systems",
+        "Brand Logos, Banners & Digital Identity"
+      ],
+      "url": "https://aksempires.github.io/Kreon/",
+      "imageUrl": "",
+      "monogram": "KR"
+    },
+    {
+      "id": "artham",
+      "name": "Artham",
+      "tagline": "Insurance, Investments & Loans",
+      "category": "Finance",
+      "badge": "AKS Financial Services",
+      "description": "Structured guidance for personal and business financial protection, vehicle & health insurance, loan assistance, and long-term wealth planning.",
+      "highlights": [
+        "Motor, Health & Term Insurance",
+        "Loan & Financial Documentation Guidance",
+        "Personalized Portfolio Support"
+      ],
+      "url": "https://aksempires.github.io/Artham/",
+      "imageUrl": "",
+      "monogram": "AR"
+    },
+    {
+      "id": "roomzy",
+      "name": "Roomzy",
+      "tagline": "Room Rent & PG Services",
+      "category": "Living",
+      "badge": "AKS Home Connect",
+      "description": "Verified rooms, student PGs, and comfortable rental stays tailored for students, working professionals, and families looking for hassle-free accommodation.",
+      "highlights": [
+        "Verified Rooms & PG Listings",
+        "Direct Owner & Support Connect",
+        "Budget-Friendly Local Options"
+      ],
+      "url": "https://aksempires.github.io/Roomzy/",
+      "imageUrl": "",
+      "monogram": "RM"
+    },
+    {
+      "id": "homecraft",
+      "name": "HomeCraft",
+      "tagline": "Lifestyle & Home Services",
+      "category": "Living",
+      "badge": "AKS Lifestyle & Services",
+      "description": "Everyday residential maintenance, essential home support, and curated lifestyle services designed to keep your home running smoothly without stress.",
+      "highlights": [
+        "Trusted Local Home Assistance",
+        "Scheduled Maintenance & Support",
+        "Quick WhatsApp Service Booking"
+      ],
+      "url": "https://aksempires.github.io/Homecraft/",
+      "imageUrl": "",
+      "monogram": "HC"
+    }
+  ],
+  "leads": []
+}

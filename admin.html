@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKS EMPIRE — Admin Command Center</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN GATE -->
+  <div class="admin-login-wrap" id="adminLoginView">
+    <div class="admin-login-card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div class="section-eyebrow">Private Owner Portal</div>
+        <h1 class="font-display text-gold-gradient" style="font-size:1.7rem;">AKS EMPIRE ADMIN</h1>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;" id="authModeHint">
+          Firebase Auth or Local Preview Mode
+        </p>
+      </div>
+
+      <form id="firebaseLoginForm" style="display:none;margin-bottom:16px;">
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Admin Email</label>
+          <input class="form-control" id="adminEmail" type="email" placeholder="owner@aksempire.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input class="form-control" id="adminPassword" type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Sign In with Firebase</button>
+      </form>
+
+      <form id="pinLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPin">Local Admin PIN (Default: 2026)</label>
+          <input class="form-control" id="adminPin" type="password" placeholder="Enter PIN (2026)" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-bottom:10px;">Unlock Admin Panel</button>
+      </form>
+
+      <div id="loginError" style="color:#fca5a5;font-size:0.84rem;text-align:center;margin-top:8px;min-height:20px;"></div>
+
+      <div style="text-align:center;margin-top:16px;">
+        <a href="index.html" style="font-size:0.84rem;color:var(--accent-bright);">Open Live Customer Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div class="admin-shell" id="adminDashboardView" style="display:none;">
+    <div class="container">
+      <div class="admin-topbar">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom:2px;">Separate Admin Portal • admin.html</div>
+          <h1 class="font-display text-gold-gradient" style="font-size:1.45rem;">AKS Empire Command Center</h1>
+          <div style="font-size:0.78rem;color:var(--text-muted);" id="storageStatusBadge">Storage: Local Browser Sync</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Preview Live Site</a>
+          <button class="btn btn-gold btn-sm" id="saveAllBtn">Save All Changes</button>
+          <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="brandTab">Brand, Logo &amp; Media</button>
+        <button class="admin-tab" data-tab="venturesTab">Ventures Manager</button>
+        <button class="admin-tab" data-tab="leadsTab">Customer Leads (<span id="leadsCount">0</span>)</button>
+        <button class="admin-tab" data-tab="aiBackupTab">AI Chatbot &amp; data.json</button>
+      </div>
+
+      <!-- TAB 1: BRAND, LOGO, HERO & ABOUT -->
+      <section class="admin-panel-section active" id="brandTab">
+        <div class="glass-panel" style="margin-bottom:20px;">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:16px;">Main Floating Logo &amp; Photos (Direct Upload)</h2>
+
+          <div class="form-group">
+            <label class="form-label">Main AKS Empire Floating Logo (Upload from Phone/PC)</label>
+            <div class="upload-box">
+              <div class="upload-preview" id="logoPreviewBox">Default SVG</div>
+              <div style="flex:1;min-width:220px;display:grid;gap:10px;">
+                <input type="file" id="logoUploadInput" accept="image/*" class="form-control" />
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <select id="logoStyleSelect" class="form-control" style="max-width:210px;">
+                    <option value="medallion">Luxury Medallion Frame</option>
+                    <option value="transparent">Transparent Floating Logo</option>
+                  </select>
+                  <label style="font-size:0.82rem;color:var(--text-muted);">
+                    Size: <strong id="logoSizeVal">156px</strong>
+                    <input type="range" id="logoSizeRange" min="110" max="240" value="156" style="vertical-align:middle;margin-left:6px;" />
+                  </label>
+                  <button type="button" class="btn btn-outline btn-sm" id="clearLogoBtn">Remove Logo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:16px;">
+            <div class="form-group">
+              <label class="form-label">Hero Background Photo (Optional)</label>
+              <div class="upload-box">
+                <div class="upload-preview" id="heroBgPreviewBox">None</div>
+                <div style="flex:1;">
+                  <input type="file" id="heroBgUploadInput" accept="image/*" class="form-control" />
+                  <button type="button" class="btn btn-outline btn-sm" id="clearHeroBgBtn" style="margin-top:8px;">Clear Photo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">About Section Photo (Optional)</label>
+              <div class="upload-box">
+                <div class="upload-preview" id="aboutImgPreviewBox">None</div>
+                <div style="flex:1;">
+                  <input type="file" id="aboutImgUploadInput" accept="image/*" class="form-control" />
+                  <button type="button" class="btn btn-outline btn-sm" id="clearAboutImgBtn" style="margin-top:8px;">Clear Photo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:16px;">Site Text, Theme &amp; Contact Info</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Brand Name</label>
+              <input class="form-control" id="editBrandName" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Default Luxury Theme</label>
+              <select class="form-control" id="editTheme">
+                <option value="obsidian-gold">Obsidian Gold</option>
+                <option value="royal-emerald">Royal Emerald</option>
+                <option value="midnight-sapphire">Midnight Sapphire</option>
+                <option value="velvet-bronze">Velvet Bronze</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tagline / Motto</label>
+              <input class="form-control" id="editTagline" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hero Location Badge</label>
+              <input class="form-control" id="editHeroBadge" type="text" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Announcement Ticker Bar Text</label>
+              <input class="form-control" id="editAnnouncement" type="text" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Hero Headline</label>
+              <input class="form-control" id="editHeroTitle" type="text" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Hero Subtitle</label>
+              <textarea class="form-control" id="editHeroSubtitle" rows="3"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">About Section Heading</label>
+              <input class="form-control" id="editAboutTitle" type="text" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">About Section Description</label>
+              <textarea class="form-control" id="editAboutText" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Founder Name</label>
+              <input class="form-control" id="editFounderName" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Founder Role</label>
+              <input class="form-control" id="editFounderRole" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp Number (with 91, no +)</label>
+              <input class="form-control" id="editWhatsappNumber" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Display Phone Number</label>
+              <input class="form-control" id="editDisplayPhone" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Secondary Phone</label>
+              <input class="form-control" id="editSecondaryPhone" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-control" id="editEmail" type="email" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Office Address</label>
+              <input class="form-control" id="editAddress" type="text" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VENTURES CRUD MANAGER -->
+      <section class="admin-panel-section" id="venturesTab">
+        <div class="glass-panel" style="margin-bottom:20px;">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:14px;" id="ventureFormHeading">Add / Edit Venture</h2>
+          <form id="ventureEditorForm">
+            <input type="hidden" id="vEditIndex" value="-1" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Venture Name *</label>
+                <input class="form-control" id="vName" type="text" placeholder="e.g., Safar" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tagline *</label>
+                <input class="form-control" id="vTagline" type="text" placeholder="e.g., Car Rentals & Taxi" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-control" id="vCategory">
+                  <option value="Mobility">Mobility</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Tech">Tech</option>
+                  <option value="Living">Living</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Parent Unit / Badge</label>
+                <input class="form-control" id="vBadge" type="text" placeholder="e.g., AKS Lifestyle & Services" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Live Website URL *</label>
+                <input class="form-control" id="vUrl" type="url" placeholder="https://aksempires.github.io/Safar/" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Monogram (2 Letters)</label>
+                <input class="form-control" id="vMonogram" type="text" maxlength="3" placeholder="SF" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Venture Photo (Upload from Gallery/PC OR Paste URL)</label>
+                <div class="upload-box">
+                  <div class="upload-preview" id="vImgPreviewBox">Monogram</div>
+                  <div style="flex:1;display:grid;gap:8px;">
+                    <input type="file" id="vImgUploadInput" accept="image/*" class="form-control" />
+                    <input type="text" id="vImageUrl" class="form-control" placeholder="Or paste image URL here..." />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Description *</label>
+                <textarea class="form-control" id="vDesc" rows="3" required></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Key Highlights (comma separated)</label>
+                <input class="form-control" id="vHighlights" type="text" placeholder="Feature 1, Feature 2, Feature 3" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-gold btn-sm">Save Venture</button>
+              <button type="button" class="btn btn-outline btn-sm" id="vCancelEditBtn">Reset Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-panel">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:14px;">Active Ventures</h2>
+          <div id="adminVenturesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LEADS CRM -->
+      <section class="admin-panel-section" id="leadsTab">
+        <div class="glass-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+            <h2 class="font-display" style="font-size:1.2rem;">Submitted Inquiries</h2>
+            <button class="btn btn-outline btn-sm" id="refreshLeadsBtn">Refresh Leads</button>
+          </div>
+          <div id="adminLeadsList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AI CHATBOT & DATA.JSON EXPORT -->
+      <section class="admin-panel-section" id="aiBackupTab">
+        <div class="glass-panel" style="margin-bottom:20px;">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:14px;">AKS Assistant (AI Chatbot Settings)</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Assistant Name</label>
+              <input class="form-control" id="editAiName" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gemini Model</label>
+              <input class="form-control" id="editAiModel" type="text" placeholder="gemini-2.5-flash" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Welcome Greeting</label>
+              <textarea class="form-control" id="editAiWelcome" rows="2"></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Cloudflare Worker Proxy URL (Recommended for Production)</label>
+              <input class="form-control" id="editAiProxy" type="url" placeholder="https://aks-ai-proxy.yourname.workers.dev" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Direct Gemini API Key (Optional — Local Testing Only)</label>
+              <input class="form-control" id="editAiKey" type="password" placeholder="AIza..." />
+              <small style="color:var(--text-muted);font-size:0.78rem;">
+                Security tip: Live public site par API key ko direct expose karne ki jagah free Cloudflare Worker proxy URL use karein. Bina key ke bhi built-in smart chatbot 100% kaam karta hai.
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <h2 class="font-display" style="font-size:1.2rem;margin-bottom:10px;">Export / Import data.json (Zero-Firebase Option)</h2>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:16px;">
+            Agar aap Firebase use nahi kar rahe, toh edits karne ke baad <strong>Download Updated data.json</strong> par click karein aur us file ko apne GitHub / Cloudflare folder mein replace kar dein—saare customers ko naya content dikhne lagega.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-gold btn-sm" id="exportJsonBtn">Download Updated data.json</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              Import data.json
+              <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" id="resetDefaultsBtn">Reset All to Defaults</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner">Saved!</div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
